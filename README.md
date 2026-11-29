@@ -1,6 +1,6 @@
 # Health Optimizer
 
-A single page with the core pillars of good health. Each pillar card has a short, evidence-based paragraph and a link to a separate tool that helps with that pillar. Below the cards, a numbered practical list turns the pillars into things to do.
+A single page with the core pillars of good health. Each pillar card has a headline takeaway, two or three short points in paragraph form, and a link to a separate tool that helps with that pillar. Below the cards, a numbered practical list turns the pillars into things to do, in a suggested order balancing impact and practicality.
 
 **Use it:** open `index.html` in a browser. No install, no server, no build.
 
@@ -24,6 +24,8 @@ Each pillar can have its own research page (`sleep.html`, `exercise.html`, `nutr
 
 - No evidence grades. Each section says in plain words what kind of research backs it (randomized trials, observational studies, small lab studies, expert panels), so readers can judge how settled it is.
 - An "At a glance" list, one research section per recommendation, and numbered references with DOI links.
+- Summary lists and research sections follow the same suggested practical order. This is an editorial starting point; individual priorities can differ.
+- Each research section leads with a "What to do" takeaway, followed by the evidence. Use `<strong class="target">` to highlight actionable targets in cards, lists, and takeaways; study statistics keep the normal body styling.
 - A "Last reviewed" date. Update it whenever you recheck the sources.
 
 Check every citation against the paper itself (title, authors, year, and the claim). All pages share `style.css`.
@@ -36,4 +38,4 @@ Copy one `<article class="pillar">` block in `index.html` and change its text. T
 
 Dark black-and-gold palette (near-black background, cream text, gold accent) with Inter and JetBrains Mono from Google Fonts, modeled on aleksgornik.com. Dark only; no light mode.
 
-Content is general information, not medical advice. Each pillar card links its sources.
+This is a personal project sharing general health information, not medical advice. Each pillar card links its sources.
