@@ -17,7 +17,8 @@ main { max-width: 1080px; margin: 0 auto; padding: 40px 16px 96px; }
 .topnav { position: sticky; top: 0; z-index: 10; background: rgba(8,8,8,.92);
   backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .topnav-inner { max-width: 1080px; margin: 0 auto; padding: 0 16px; height: 52px;
-  display: flex; align-items: center; gap: 20px; }
+  display: flex; align-items: center; gap: 20px; overflow-x: auto; scrollbar-width: none; }
+.topnav-inner::-webkit-scrollbar { display: none; } /* phones: the links scroll sideways instead of wrapping */
 .topnav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .9375rem; white-space: nowrap; }
 .topnav a:hover { color: var(--ink); }
 .topnav .brand { color: var(--ink); margin-right: auto; }

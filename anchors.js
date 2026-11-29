@@ -22,3 +22,13 @@ window.addEventListener("pageshow", async (event) => {
     document.getElementById(id)?.scrollIntoView();
   });
 });
+
+// On narrow screens the top bar scrolls sideways; keep the current page's link in view.
+const current = document.querySelector(".topnav [aria-current]");
+if (current) {
+  document.fonts.ready.then(() => {
+    const bar = current.parentElement;
+    const overflow = current.getBoundingClientRect().right - bar.getBoundingClientRect().right;
+    if (overflow > 0) bar.scrollLeft += overflow + 16;
+  });
+}

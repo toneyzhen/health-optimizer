@@ -1,6 +1,6 @@
 # Health Optimizer
 
-A hub page and three research pages on the core pillars of good health. Each pillar card explains why it matters in one or two sentences and links to its research page and any available tool. Below the cards, a numbered practical list turns the pillars into things to do, in a suggested order balancing impact and practicality. Each list heading links directly to its supporting research section.
+A hub page and six research pages on the core pillars of good health, following the six pillars of lifestyle medicine (American College of Lifestyle Medicine). Each pillar card explains why it matters in one or two sentences and links to its research page and any available tool. Below the cards, a numbered practical list turns the pillars into things to do, in a suggested order balancing impact and practicality. Each list heading links directly to its supporting research section.
 
 **Use it:** open `index.html` in a browser. No install, no server, no build.
 
@@ -11,16 +11,19 @@ A hub page and three research pages on the core pillars of good health. Each pil
 | Sleep | 7+ hours, consistent wake time, light/dark, caffeine and alcohol timing ([research page](sleep.html)) | [Sleep Schedule Planner](https://toneyzhen.github.io/sleep-schedule-planner/) |
 | Exercise | 150 min moderate cardio + 2 days strength a week ([research page](exercise.html)) | [Strength Routine Generator](https://toneyzhen.github.io/strength-routine-generator/) |
 | Nutrition | Mostly whole, minimally processed foods ([research page](nutrition.html)) | [Whole Food First](https://toneyzhen.github.io/whole-food-first/) |
+| Stress | Exercise, sleep, mindfulness, slow breathing, time outdoors, when to get help ([research page](stress.html)) | Coming soon |
+| Social connection | Regular contact, friendships, helping others, loneliness ([research page](social.html)) | Coming soon |
+| Risky substances | Quit smoking, don't start vaping, drink less, cannabis, naloxone ([research page](substances.html)) | Coming soon |
 
 ## Adding a pillar tool
 
 1. Build the tool as its own project and repo (like Whole Food First).
-2. In `index.html`, replace that pillar's `<span>… coming soon</span>` with an `<a href="…">` link.
+2. In `index.html`, replace that pillar's `<span>Tool coming soon</span>` with an `<a href="…">` link.
 3. Update the Tool column above.
 
 ## Pillar pages
 
-Each pillar can have its own research page (`sleep.html`, `exercise.html`, `nutrition.html`), linked from its card with "Read the research →". Copy `sleep.html` to start a new one. Each page has:
+Each pillar has its own research page (`sleep.html`, `exercise.html`, `nutrition.html`, `stress.html`, `social.html`, `substances.html`), linked from its card with "Read the research →". Copy `sleep.html` to start a new one. Each page has:
 
 - No evidence grades. Each section says in plain words what kind of research backs it (randomized trials, observational studies, small lab studies, expert panels), so readers can judge how settled it is.
 - An "At a glance" list, one research section per recommendation, and numbered references with DOI links.
@@ -36,7 +39,7 @@ The pillar pages also load `anchors.js` to align initial research links after we
 
 ## Adding a pillar
 
-Copy one `<article class="pillar">` block in `index.html` and change its text. The grid shows 3 cards per row (2 on tablets, 1 on phones). Add any matching items to the practical list (`<section class="block" id="practical">`); its numbers update on their own. If the pillar gets a research page, add its link to the top bar (`<nav class="topnav">`) in every page.
+Copy one `<article class="pillar">` block in `index.html` and change its text. The grid shows 3 cards per row (2 on tablets, 1 on phones). Add any matching items to the practical list (`<section class="block" id="practical">`); its numbers update on their own. If the pillar gets a research page, add its link to the top bar (`<nav class="topnav">`) in every page. On phones the top bar scrolls sideways, and `anchors.js` keeps the current page's link in view.
 
 ## Design
 
