@@ -1,6 +1,6 @@
 # Health Optimizer
 
-A single page with the core pillars of good health. Each pillar card has a headline takeaway, two or three short points in paragraph form, and a link to a separate tool that helps with that pillar. Below the cards, a numbered practical list turns the pillars into things to do, in a suggested order balancing impact and practicality.
+A single page with the core pillars of good health. Each pillar card has a headline takeaway, two or three short points in paragraph form, and a link to a separate tool that helps with that pillar. Below the cards, a numbered practical list turns the pillars into things to do, in a suggested order balancing impact and practicality. Each list heading links directly to its supporting research section.
 
 **Use it:** open `index.html` in a browser. No install, no server, no build.
 
@@ -30,6 +30,8 @@ Each pillar can have its own research page (`sleep.html`, `exercise.html`, `nutr
 
 Check every citation against the paper itself (title, authors, year, and the claim). All pages share `style.css`.
 
+The pillar pages also load `anchors.js` to align initial research links after web fonts settle, while preserving manual scrolling and history restoration.
+
 ## Adding a pillar
 
 Copy one `<article class="pillar">` block in `index.html` and change its text. The grid shows 3 cards per row (2 on tablets, 1 on phones). Add any matching items to the practical list (`<section class="block" id="practical">`); its numbers update on their own. If the pillar gets a research page, add its link to the top bar (`<nav class="topnav">`) in every page.
@@ -37,5 +39,7 @@ Copy one `<article class="pillar">` block in `index.html` and change its text. T
 ## Design
 
 Dark black-and-gold palette (near-black background, cream text, gold accent) with Inter and JetBrains Mono from Google Fonts, modeled on aleksgornik.com. Dark only; no light mode.
+
+Gold emphasizes actionable targets and their takeaway panels. Links use underlines, active navigation is underlined, and list numbers, takeaway labels, and unavailable tools use muted colors.
 
 This is a personal project sharing general health information, not medical advice. Each pillar card links its sources.
