@@ -10,7 +10,7 @@ body {
   margin: 0; background: var(--paper); color: var(--body);
   font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-html { scroll-padding-top: 72px; } /* anchor jumps land below the sticky bar */
+html { scroll-padding-top: 68px; } /* anchor jumps land below the sticky bar */
 main { max-width: 1080px; margin: 0 auto; padding: 40px 16px 96px; }
 
 /* Site bar: stays at the top on every page */
@@ -90,8 +90,8 @@ footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
 /* Pillar pages */
 .meta { margin: -24px 0 40px; font-size: .875rem; color: var(--muted); }
 .research { max-width: 70ch; }
-.research section { padding-top: 8px; }
-.research h2 { font-size: 1.5rem; margin: 40px 0 12px; }
+.research section { margin-top: 48px; } /* space sits outside the section, so a jump lands right on its heading */
+.research h2 { font-size: 1.5rem; margin: 0 0 12px; }
 .research p { margin: 0 0 12px; }
 .research .do { color: var(--ink); }
 sup a { text-decoration: none; font-size: .75rem; }
