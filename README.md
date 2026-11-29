@@ -30,7 +30,7 @@ Check every citation against the paper itself (title, authors, year, and the cla
 
 ## Adding a pillar
 
-Copy one `<article class="pillar">` block in `index.html` and change its text. The grid shows 3 cards per row (2 on tablets, 1 on phones). Add any matching items to the practical list (`<section class="practical">`); its numbers update on their own.
+Copy one `<article class="pillar">` block in `index.html` and change its text. The grid shows 3 cards per row (2 on tablets, 1 on phones). Add any matching items to the practical list (`<section class="block" id="practical">`); its numbers update on their own. If the pillar gets a research page, add its link to the top bar (`<nav class="topnav">`) in every page.
 
 ## Design
 
