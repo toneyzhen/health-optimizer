@@ -1,6 +1,6 @@
 # Health Optimizer
 
-A single page with the core pillars of good health. Each pillar has short, evidence-based basics and a link to a separate tool that helps with that pillar.
+A single page with the core pillars of good health. Each pillar card has a short, evidence-based paragraph and a link to a separate tool that helps with that pillar. Below the cards, a numbered practical list turns the pillars into things to do.
 
 **Use it:** open `index.html` in a browser. No install, no server, no build.
 
@@ -20,10 +20,10 @@ A single page with the core pillars of good health. Each pillar has short, evide
 
 ## Adding a pillar
 
-Copy one `<article class="pillar">` block in `index.html` and change its text. The grid adds the column on its own.
+Copy one `<article class="pillar">` block in `index.html` and change its text. The grid shows 3 cards per row (2 on tablets, 1 on phones). Add any matching items to the practical list (`<section class="practical">`); its numbers update on their own.
 
 ## Design
 
-Uses the same color palette as Whole Food First, with light and dark mode following the system setting.
+Dark black-and-gold palette (near-black background, cream text, gold accent) with Inter and JetBrains Mono from Google Fonts, modeled on aleksgornik.com. Dark only; no light mode.
 
 Content is general information, not medical advice. Each pillar card links its sources.

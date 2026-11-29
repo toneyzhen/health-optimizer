@@ -5,49 +5,62 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Health Optimizer</title>
 <meta name="description" content="The core pillars of good health (sleep, exercise and nutrition) with a tool for each.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-  /* Same palette as Whole Food First so the pillar tools feel like one site */
+  /* Dark black-and-gold palette, after aleksgornik.com */
   :root {
-    --paper:#f2f5f1; --card:#ffffff; --ink:#141a17; --body:#2e3833; --muted:#65706a;
-    --line:#dfe5e0; --pine:#1d5a47; --pine-soft:#dcebe3; --on-pine:#ffffff;
-    --ochre:#8a6a17; --ochre-soft:#f3e9cd;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper:#0f1412; --card:#161d1a; --ink:#e8eee9; --body:#c3cdc6; --muted:#8c978f;
-      --line:#26302b; --pine:#74c3a4; --pine-soft:#1a3a30; --on-pine:#0f1412;
-      --ochre:#d8b154; --ochre-soft:#3a2f13;
-    }
+    color-scheme: dark;
+    --paper:#080808; --card:#101010; --ink:#f5f0e8; --body:#d9d3c9; --muted:#8a8a8a;
+    --line:#232323; --gold:#c9a84c; --gold-soft:rgba(201,168,76,.15); --on-gold:#080808;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--paper); color: var(--body);
-    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   main { max-width: 1080px; margin: 0 auto; padding: 48px 16px 64px; }
-  h1, h2 { color: var(--ink); line-height: 1.2; }
+  h1, h2, h3 { color: var(--ink); line-height: 1.2; }
   h1 { font-size: clamp(2rem, 5vw, 2.75rem); margin: 0 0 12px; }
   .lede { font-size: 1.125rem; max-width: 60ch; margin: 0 0 40px; color: var(--muted); }
-  .pillars { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .pillars { display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 900px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .pillars { grid-template-columns: 1fr; } }
   .pillar {
     display: flex; flex-direction: column; background: var(--card);
     border: 1px solid var(--line); border-radius: 14px; padding: 24px;
   }
-  .pillar h2 { margin: 0 0 4px; font-size: 1.5rem; }
-  .target { margin: 0 0 16px; font-weight: 600; color: var(--pine); }
-  .pillar ul { margin: 0 0 20px; padding-left: 1.2em; }
-  .pillar li { margin-bottom: 6px; }
-  .tool { margin-top: auto; }
+  .pillar h2 { margin: 0 0 12px; font-size: 1.5rem; }
+  .pillar > p:first-of-type { margin: 0 0 20px; }
+  .tool { margin: auto 0 0; }
   .tool a, .tool span {
     display: inline-block; padding: 10px 16px; border-radius: 10px;
     font-weight: 600; text-decoration: none;
   }
-  .tool a { background: var(--pine); color: var(--on-pine); }
+  .tool a { background: var(--gold); color: var(--on-gold); }
   .tool a:hover, .tool a:focus-visible { filter: brightness(1.1); }
-  .tool a:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; }
-  .tool span { background: var(--ochre-soft); color: var(--ochre); }
-  .sources { margin-top: 12px; font-size: .875rem; color: var(--muted); }
+  .tool a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .tool span { background: var(--gold-soft); color: var(--gold); }
+  .sources { margin: 12px 0 0; font-size: .875rem; color: var(--muted); }
   .sources a { color: var(--muted); }
+
+  .practical { margin-top: 64px; }
+  .practical > h2 { font-size: 1.75rem; margin: 0 0 8px; }
+  .practical > p { margin: 0 0 24px; color: var(--muted); }
+  .practical ol { list-style: none; margin: 0; padding: 0; counter-reset: item; }
+  .practical li {
+    counter-increment: item; display: grid; grid-template-columns: 3rem 1fr;
+    padding: 20px 0; border-top: 1px solid var(--line);
+  }
+  .practical li::before {
+    content: counter(item, decimal-leading-zero);
+    font: 500 .875rem/1.9 var(--mono); color: var(--gold);
+  }
+  .practical h3 { margin: 0 0 4px; font-size: 1.125rem; }
+  .practical li p { margin: 0; }
+
   footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
 </style>
 </head>
@@ -59,39 +72,38 @@
   <section class="pillars">
     <article class="pillar" id="sleep">
       <h2>Sleep</h2>
-      <p class="target">7+ hours a night for adults</p>
-      <ul>
-        <li>Keep the same wake time every day, weekends included.</li>
-        <li>Get daylight in the morning; keep the bedroom dark, quiet and cool.</li>
-        <li>Stop caffeine about 8 hours before bed and avoid alcohol close to bedtime.</li>
-      </ul>
+      <p>Adults need 7 or more hours a night, on a regular schedule. Keep the same wake time every day, get daylight in the morning, and keep the bedroom dark, quiet and cool. Stop caffeine about 8 hours before bed and skip alcohol close to bedtime.</p>
       <p class="tool"><span>Sleep tool coming soon</span></p>
       <p class="sources">Sources: <a href="https://aasm.org/resources/pdf/pressroom/adult-sleep-duration-consensus.pdf">AASM/SRS consensus</a>, <a href="https://www.cdc.gov/sleep/about/index.html">CDC</a></p>
     </article>
 
     <article class="pillar" id="exercise">
       <h2>Exercise</h2>
-      <p class="target">150 min moderate cardio + 2 days strength a week</p>
-      <ul>
-        <li>Moderate means you can talk but not sing; 75 min of vigorous activity counts the same.</li>
-        <li>Train all major muscle groups at least twice a week.</li>
-        <li>Sit less: any movement beats none, and more brings extra benefit.</li>
-      </ul>
+      <p>Get 150 minutes of moderate cardio a week (or 75 vigorous) and train all major muscle groups on 2 days. Moderate means you can talk but not sing. Sit less: any movement beats none, and more brings extra benefit.</p>
       <p class="tool"><span>Exercise tool coming soon</span></p>
       <p class="sources">Source: <a href="https://health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines">US Physical Activity Guidelines</a></p>
     </article>
 
     <article class="pillar" id="nutrition">
       <h2>Nutrition</h2>
-      <p class="target">Mostly whole, minimally processed foods</p>
-      <ul>
-        <li>Build meals around vegetables, fruit, whole grains, beans, nuts and lean proteins.</li>
-        <li>Limit added sugar, sodium and ultra-processed foods.</li>
-        <li>Meet your daily nutrient targets from food first.</li>
-      </ul>
-      <p class="tool"><a href="https://toneyzhen.github.io/whole-food-first/">Plan a day with Whole Food First →</a></p>
+      <p>Eat mostly whole, minimally processed foods. Build meals around vegetables, fruit, whole grains, beans, nuts and lean proteins. Keep added sugar, sodium and ultra-processed foods low, and meet your nutrient targets from food first.</p>
+      <p class="tool"><a href="https://toneyzhen.github.io/whole-food-first/">Plan a day with Whole Food&nbsp;First&nbsp;→</a></p>
       <p class="sources">Source: <a href="https://www.dietaryguidelines.gov/">Dietary Guidelines for Americans</a></p>
     </article>
+  </section>
+
+  <section class="practical" id="practical">
+    <h2>A practical list</h2>
+    <p>The pillars above, turned into things to do this week.</p>
+    <ol>
+      <li><div><h3>Keep one wake time.</h3><p>Same time every day, weekends included, with enough time in bed for 7+ hours of sleep.</p></div></li>
+      <li><div><h3>Stop caffeine by early afternoon.</h3><p>About 8 hours before bed. Keep alcohol away from bedtime too.</p></div></li>
+      <li><div><h3>Move 150 minutes a week.</h3><p>Brisk walking counts. Thirty minutes on 5 days is one easy way to get there.</p></div></li>
+      <li><div><h3>Lift twice a week.</h3><p>Work legs, hips, back, core, chest, shoulders and arms. Bodyweight exercises count.</p></div></li>
+      <li><div><h3>Break up long sitting.</h3><p>Stand up and move for a few minutes every hour or so.</p></div></li>
+      <li><div><h3>Fill half your plate with vegetables and fruit.</h3><p>Add whole grains, beans or lean protein for the rest.</p></div></li>
+      <li><div><h3>Keep ultra-processed food and sugary drinks rare.</h3><p>Choose foods that look close to how they grew.</p></div></li>
+    </ol>
   </section>
 
   <footer>General information, not medical advice.</footer>
