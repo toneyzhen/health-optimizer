@@ -40,6 +40,6 @@ Copy one `<article class="pillar">` block in `index.html` and change its text. T
 
 Dark black-and-gold palette (near-black background, cream text, gold accent) with Inter and JetBrains Mono from Google Fonts, modeled on aleksgornik.com. Dark only; no light mode.
 
-Gold emphasizes actionable targets and their takeaway panels. Links use underlines, active navigation is underlined, and list numbers, takeaway labels, and unavailable tools use muted colors.
+Gold accents the homepage heading and pillar titles, and emphasizes actionable targets and their takeaway panels. Links use underlines, active navigation is underlined, and list numbers, takeaway labels, and unavailable tools use muted colors.
 
 This is a personal project sharing general health information, not medical advice. Each pillar card links its sources.

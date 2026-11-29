@@ -37,6 +37,7 @@ a:hover { text-decoration-color: var(--ink); }
 a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .lede { font-size: 1.125rem; max-width: 60ch; margin: 0 0 40px; color: var(--muted); }
 .lede-wide { max-width: none; }
+.home-accent { color: var(--gold); }
 .project-note { margin: -24px 0 32px; font-size: .875rem; color: var(--muted); }
 .target { color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
 footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
@@ -49,7 +50,7 @@ footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
   display: flex; flex-direction: column; background: var(--card);
   border: 1px solid var(--line); border-radius: 14px; padding: 24px;
 }
-.pillar h2 { margin: 0 0 12px; font-size: 1.5rem; }
+.pillar h2 { margin: 0 0 12px; font-size: 1.5rem; color: var(--gold); }
 .card-summary { margin: 0 0 20px; }
 .more { margin: -8px 0 20px; font-weight: 600; }
 .more a { text-decoration-line: underline; }
