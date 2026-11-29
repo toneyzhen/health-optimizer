@@ -10,7 +10,7 @@ A single page with the core pillars of good health. Each pillar card has a short
 |--------|--------|------|
 | Sleep | 7+ hours, consistent wake time, light/dark, caffeine and alcohol timing ([research page](sleep.html)) | Not built yet |
 | Exercise | 150 min moderate cardio + 2 days strength a week ([research page](exercise.html)) | Not built yet |
-| Nutrition | Mostly whole, minimally processed foods | [Whole Food First](https://toneyzhen.github.io/whole-food-first/) |
+| Nutrition | Mostly whole, minimally processed foods ([research page](nutrition.html)) | [Whole Food First](https://toneyzhen.github.io/whole-food-first/) |
 
 ## Adding a pillar tool
 
@@ -20,7 +20,7 @@ A single page with the core pillars of good health. Each pillar card has a short
 
 ## Pillar pages
 
-Each pillar can have its own research page (`sleep.html`, `exercise.html`), linked from its card with "Read the research →". Copy `sleep.html` to start a new one. Each page has:
+Each pillar can have its own research page (`sleep.html`, `exercise.html`, `nutrition.html`), linked from its card with "Read the research →". Copy `sleep.html` to start a new one. Each page has:
 
 - An evidence scale: **Strong** (guidelines, or trials and meta-analyses that agree), **Moderate** (large observational studies or small trials that agree), **Early** (few or small studies).
 - An "At a glance" list, one research section per recommendation with its evidence badge, and numbered references with DOI links.
