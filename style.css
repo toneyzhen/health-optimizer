@@ -83,6 +83,7 @@ footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
   border: 1px solid var(--line); border-radius: 14px; }
 .scale p { margin: 0; }
 .scale .badge { margin: 0 8px 0 0; }
+.scale .scale-note { font-size: .875rem; color: var(--muted); }
 .research { max-width: 70ch; }
 .research section { padding-top: 8px; }
 .research h2 { font-size: 1.5rem; margin: 40px 0 12px; }
