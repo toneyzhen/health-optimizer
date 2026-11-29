@@ -47,7 +47,7 @@ footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
 @media (max-width: 900px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .pillars { grid-template-columns: 1fr; } }
 .pillar {
-  display: flex; flex-direction: column; background: var(--card);
+  position: relative; display: flex; flex-direction: column; background: var(--card);
   border: 1px solid var(--line); border-radius: 14px; padding: 24px;
 }
 .pillar h2 { margin: 0 0 12px; font-size: 1.5rem; color: var(--gold); }
@@ -55,14 +55,13 @@ footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
 .more { margin: -8px 0 20px; font-weight: 600; }
 .more a { text-decoration-line: underline; }
 /* Whole card clicks through to the pillar page; tool and source links stay clickable above it */
-.pillar { position: relative; }
 .more a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
 .tool a, .sources a { position: relative; z-index: 1; }
 .pillar:has(.more) { transition: border-color .15s; }
 /* Highlight the card only when the pointer is not on the tool or source links */
 .pillar:has(.more):hover:not(:has(.tool a:hover, .sources a:hover)) { border-color: var(--muted); }
 .tool { margin: auto 0 0; }
-.tool a, .tool span {
+.tool a, .tool > span {
   display: inline-block; padding: 10px 16px; border-radius: 10px;
   font-weight: 600; text-decoration: none;
 }
@@ -79,8 +78,7 @@ footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
   .tool a { transition: none; }
   .tool a:hover, .tool a:focus-visible { transform: none; }
 }
-.tool span { background: var(--line); color: var(--muted); }
-.tool a .sr-only { padding: 0; }
+.tool > span { background: var(--line); color: var(--muted); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .sources { margin: 12px 0 0; font-size: .875rem; color: var(--muted); }
 .sources a { color: var(--muted); }

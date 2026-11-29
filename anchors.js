@@ -1,5 +1,5 @@
 // Re-align initial deep links after web fonts settle the page layout.
-// Leave manual scrolling and restored history positions alone.
+// Leave manual scrolling, reloads and restored history positions alone.
 let hasInteracted = false;
 for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
   window.addEventListener(type, () => { hasInteracted = true; }, { once: true, passive: true });
@@ -7,7 +7,7 @@ for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
 
 window.addEventListener("pageshow", async (event) => {
   const navigation = performance.getEntriesByType("navigation")[0];
-  if (event.persisted || navigation?.type === "back_forward" || !location.hash) return;
+  if (event.persisted || navigation?.type === "back_forward" || navigation?.type === "reload" || !location.hash) return;
 
   const initialHash = location.hash;
   await document.fonts.ready;

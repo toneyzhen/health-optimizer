@@ -1,6 +1,6 @@
 # Health Optimizer
 
-A single page with the core pillars of good health. Each pillar card explains why it matters in one or two sentences and links to its research page and any available tool. Below the cards, a numbered practical list turns the pillars into things to do, in a suggested order balancing impact and practicality. Each list heading links directly to its supporting research section.
+A hub page and three research pages on the core pillars of good health. Each pillar card explains why it matters in one or two sentences and links to its research page and any available tool. Below the cards, a numbered practical list turns the pillars into things to do, in a suggested order balancing impact and practicality. Each list heading links directly to its supporting research section.
 
 **Use it:** open `index.html` in a browser. No install, no server, no build.
 
@@ -29,6 +29,8 @@ Each pillar can have its own research page (`sleep.html`, `exercise.html`, `nutr
 - A "Last reviewed" date. Update it whenever you recheck the sources.
 
 Check every citation against the paper itself (title, authors, year, and the claim). All pages share `style.css`.
+
+Before pushing, run `python check.py` (add `--doi` to also confirm every DOI exists). It flags links to missing files or sections, duplicate ids, and citation numbers that are out of order or point to the wrong reference.
 
 The pillar pages also load `anchors.js` to align initial research links after web fonts settle, while preserving manual scrolling and history restoration.
 
