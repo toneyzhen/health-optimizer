@@ -1,0 +1,10 @@
+# Runs the site check on every push and pull request; a broken link or misnumbered citation turns the commit red.
+# DOI lookups (--doi) stay manual so a doi.org outage can't fail the build.
+name: Site check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 check.py

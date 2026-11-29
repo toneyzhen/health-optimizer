@@ -30,7 +30,7 @@ Each pillar can have its own research page (`sleep.html`, `exercise.html`, `nutr
 
 Check every citation against the paper itself (title, authors, year, and the claim). All pages share `style.css`.
 
-Before pushing, run `python check.py` (add `--doi` to also confirm every DOI exists). It flags links to missing files or sections, duplicate ids, and citation numbers that are out of order or point to the wrong reference.
+Before pushing, run `python check.py` (add `--doi` to also confirm every DOI exists). GitHub also runs it on every push (`.github/workflows/check.yml`) and marks the commit with a red X if it fails. It flags links to missing files or sections, duplicate ids, and citation numbers that are out of order or point to the wrong reference.
 
 The pillar pages also load `anchors.js` to align initial research links after web fonts settle, while preserving manual scrolling and history restoration.
 
