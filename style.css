@@ -36,6 +36,7 @@ a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--
 a:hover { text-decoration-color: var(--ink); }
 a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .lede { font-size: 1.125rem; max-width: 60ch; margin: 0 0 40px; color: var(--muted); }
+.lede-wide { max-width: none; }
 .project-note { margin: -24px 0 32px; font-size: .875rem; color: var(--muted); }
 .target { color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
 footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
@@ -49,7 +50,6 @@ footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
   border: 1px solid var(--line); border-radius: 14px; padding: 24px;
 }
 .pillar h2 { margin: 0 0 12px; font-size: 1.5rem; }
-.card-takeaway { margin: 0 0 12px; color: var(--ink); font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
 .card-summary { margin: 0 0 20px; }
 .more { margin: -8px 0 20px; font-weight: 600; }
 .more a { text-decoration-line: underline; }
@@ -65,8 +65,19 @@ footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
   display: inline-block; padding: 10px 16px; border-radius: 10px;
   font-weight: 600; text-decoration: none;
 }
-.tool a { background: var(--ink); color: var(--paper); }
-.tool a:hover, .tool a:focus-visible { filter: brightness(1.1); }
+.tool a {
+  background: var(--ink); color: var(--paper); cursor: pointer;
+  transition: background-color .15s, color .15s, transform .15s;
+}
+.tool a:hover, .tool a:focus-visible {
+  background: var(--gold); color: var(--on-gold);
+  outline: 2px solid var(--gold); outline-offset: 3px; transform: translateY(-2px);
+}
+.tool a:active { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .tool a { transition: none; }
+  .tool a:hover, .tool a:focus-visible { transform: none; }
+}
 .tool span { background: var(--line); color: var(--muted); }
 .tool a .sr-only { padding: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
