@@ -31,6 +31,12 @@ footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
 .more { margin: -8px 0 20px; font-weight: 600; }
 .more a { text-decoration: none; }
 .more a:hover { text-decoration: underline; }
+/* Whole card clicks through to the pillar page; tool and source links stay clickable above it */
+.pillar { position: relative; }
+.more a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.tool a, .sources a { position: relative; z-index: 1; }
+.pillar:has(.more) { transition: border-color .15s; }
+.pillar:has(.more):hover { border-color: var(--gold); }
 .tool { margin: auto 0 0; }
 .tool a, .tool span {
   display: inline-block; padding: 10px 16px; border-radius: 10px;
