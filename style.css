@@ -36,7 +36,8 @@ footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
 .more a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
 .tool a, .sources a { position: relative; z-index: 1; }
 .pillar:has(.more) { transition: border-color .15s; }
-.pillar:has(.more):hover { border-color: var(--gold); }
+/* Highlight the card only when the pointer is not on the tool or source links */
+.pillar:has(.more):hover:not(:has(.tool a:hover, .sources a:hover)) { border-color: var(--gold); }
 .tool { margin: auto 0 0; }
 .tool a, .tool span {
   display: inline-block; padding: 10px 16px; border-radius: 10px;
@@ -45,6 +46,8 @@ footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
 .tool a { background: var(--gold); color: var(--on-gold); }
 .tool a:hover, .tool a:focus-visible { filter: brightness(1.1); }
 .tool span { background: var(--gold-soft); color: var(--gold); }
+.tool a .sr-only { padding: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .sources { margin: 12px 0 0; font-size: .875rem; color: var(--muted); }
 .sources a { color: var(--muted); }
 
