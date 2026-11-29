@@ -22,12 +22,8 @@ A single page with the core pillars of good health. Each pillar card has a short
 
 Each pillar can have its own research page (`sleep.html`, `exercise.html`, `nutrition.html`), linked from its card with "Read the research →". Copy `sleep.html` to start a new one. Each page has:
 
-- An evidence scale. Each badge grades the evidence for the claim in its section:
-  - **Strong:** randomized trials show the effect, on health outcomes or on a well-established measure (blood pressure, cholesterol, measured sleep).
-  - **Moderate:** large observational studies agree, but trials are missing, small, short or limited to a narrow group.
-  - **Early:** few or small studies, or mixed results.
-  - Guidelines and expert panels are cited for context but never raise a grade on their own.
-- An "At a glance" list, one research section per recommendation with its evidence badge, and numbered references with DOI links.
+- No evidence grades. Each section says in plain words what kind of research backs it (randomized trials, observational studies, small lab studies, expert panels), so readers can judge how settled it is.
+- An "At a glance" list, one research section per recommendation, and numbered references with DOI links.
 - A "Last reviewed" date. Update it whenever you recheck the sources.
 
 Check every citation against the paper itself (title, authors, year, and the claim). All pages share `style.css`.

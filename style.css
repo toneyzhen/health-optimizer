@@ -72,18 +72,6 @@ footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
 /* Pillar pages */
 .back { display: inline-block; margin-bottom: 24px; font-size: .875rem; text-decoration: none; }
 .meta { margin: -24px 0 40px; font-size: .875rem; color: var(--muted); }
-.badge {
-  display: inline-block; vertical-align: middle; margin-left: 8px; padding: 2px 8px;
-  border-radius: 6px; font: 500 .75rem/1.5 var(--mono); white-space: nowrap;
-}
-.badge.strong { background: var(--gold); color: var(--on-gold); }
-.badge.moderate { background: var(--gold-soft); color: var(--gold); }
-.badge.early { border: 1px solid var(--line); color: var(--muted); }
-.scale { display: grid; gap: 8px; margin: 0; padding: 20px 24px; background: var(--card);
-  border: 1px solid var(--line); border-radius: 14px; }
-.scale p { margin: 0; }
-.scale .badge { margin: 0 8px 0 0; }
-.scale .scale-note { font-size: .875rem; color: var(--muted); }
 .research { max-width: 70ch; }
 .research section { padding-top: 8px; }
 .research h2 { font-size: 1.5rem; margin: 40px 0 12px; }
