@@ -8,61 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
-<style>
-  /* Dark black-and-gold palette, after aleksgornik.com */
-  :root {
-    color-scheme: dark;
-    --paper:#080808; --card:#101010; --ink:#f5f0e8; --body:#d9d3c9; --muted:#8a8a8a;
-    --line:#232323; --gold:#c9a84c; --gold-soft:rgba(201,168,76,.15); --on-gold:#080808;
-    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--paper); color: var(--body);
-    font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  main { max-width: 1080px; margin: 0 auto; padding: 48px 16px 64px; }
-  h1, h2, h3 { color: var(--ink); line-height: 1.2; }
-  h1 { font-size: clamp(2rem, 5vw, 2.75rem); margin: 0 0 12px; }
-  .lede { font-size: 1.125rem; max-width: 60ch; margin: 0 0 40px; color: var(--muted); }
-  .pillars { display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); }
-  @media (max-width: 900px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 600px) { .pillars { grid-template-columns: 1fr; } }
-  .pillar {
-    display: flex; flex-direction: column; background: var(--card);
-    border: 1px solid var(--line); border-radius: 14px; padding: 24px;
-  }
-  .pillar h2 { margin: 0 0 12px; font-size: 1.5rem; }
-  .pillar > p:first-of-type { margin: 0 0 20px; }
-  .tool { margin: auto 0 0; }
-  .tool a, .tool span {
-    display: inline-block; padding: 10px 16px; border-radius: 10px;
-    font-weight: 600; text-decoration: none;
-  }
-  .tool a { background: var(--gold); color: var(--on-gold); }
-  .tool a:hover, .tool a:focus-visible { filter: brightness(1.1); }
-  .tool a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-  .tool span { background: var(--gold-soft); color: var(--gold); }
-  .sources { margin: 12px 0 0; font-size: .875rem; color: var(--muted); }
-  .sources a { color: var(--muted); }
-
-  .practical { margin-top: 64px; }
-  .practical > h2 { font-size: 1.75rem; margin: 0 0 8px; }
-  .practical > p { margin: 0 0 24px; color: var(--muted); }
-  .practical ol { list-style: none; margin: 0; padding: 0; counter-reset: item; }
-  .practical li {
-    counter-increment: item; display: grid; grid-template-columns: 3rem 1fr;
-    padding: 20px 0; border-top: 1px solid var(--line);
-  }
-  .practical li::before {
-    content: counter(item, decimal-leading-zero);
-    font: 500 .875rem/1.9 var(--mono); color: var(--gold);
-  }
-  .practical h3 { margin: 0 0 4px; font-size: 1.125rem; }
-  .practical li p { margin: 0; }
-
-  footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
@@ -72,7 +18,8 @@
   <section class="pillars">
     <article class="pillar" id="sleep">
       <h2>Sleep</h2>
-      <p>Adults need 7 or more hours a night, on a regular schedule. Keep the same wake time every day, get daylight in the morning, and keep the bedroom dark, quiet and cool. Stop caffeine about 8 hours before bed and skip alcohol close to bedtime.</p>
+      <p>Adults need 7 or more hours a night, on a regular schedule. Keep the same wake time every day, get daylight in the morning, and keep the bedroom dark, quiet and not too warm. Stop caffeine about 8 hours before bed and skip alcohol close to bedtime.</p>
+      <p class="more"><a href="sleep.html">Read the research&nbsp;→</a></p>
       <p class="tool"><span>Sleep tool coming soon</span></p>
       <p class="sources">Sources: <a href="https://aasm.org/resources/pdf/pressroom/adult-sleep-duration-consensus.pdf">AASM/SRS consensus</a>, <a href="https://www.cdc.gov/sleep/about/index.html">CDC</a></p>
     </article>
@@ -92,10 +39,10 @@
     </article>
   </section>
 
-  <section class="practical" id="practical">
+  <section class="block" id="practical">
     <h2>A practical list</h2>
     <p>The pillars above, turned into things to do this week.</p>
-    <ol>
+    <ol class="steps">
       <li><div><h3>Keep one wake time.</h3><p>Same time every day, weekends included, with enough time in bed for 7+ hours of sleep.</p></div></li>
       <li><div><h3>Stop caffeine by early afternoon.</h3><p>About 8 hours before bed. Keep alcohol away from bedtime too.</p></div></li>
       <li><div><h3>Move 150 minutes a week.</h3><p>Brisk walking counts. Thirty minutes on 5 days is one easy way to get there.</p></div></li>

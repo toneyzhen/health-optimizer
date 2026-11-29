@@ -1,0 +1,86 @@
+/* Shared styles for every page. Dark black-and-gold palette, after aleksgornik.com */
+:root {
+  color-scheme: dark;
+  --paper:#080808; --card:#101010; --ink:#f5f0e8; --body:#d9d3c9; --muted:#8a8a8a;
+  --line:#232323; --gold:#c9a84c; --gold-soft:rgba(201,168,76,.15); --on-gold:#080808;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--body);
+  font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 1080px; margin: 0 auto; padding: 48px 16px 64px; }
+h1, h2, h3 { color: var(--ink); line-height: 1.2; }
+h1 { font-size: clamp(2rem, 5vw, 2.75rem); margin: 0 0 12px; }
+a { color: var(--gold); }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.lede { font-size: 1.125rem; max-width: 60ch; margin: 0 0 40px; color: var(--muted); }
+footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
+
+/* Hub: pillar cards */
+.pillars { display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .pillars { grid-template-columns: 1fr; } }
+.pillar {
+  display: flex; flex-direction: column; background: var(--card);
+  border: 1px solid var(--line); border-radius: 14px; padding: 24px;
+}
+.pillar h2 { margin: 0 0 12px; font-size: 1.5rem; }
+.pillar > p:first-of-type { margin: 0 0 20px; }
+.more { margin: -8px 0 20px; font-weight: 600; }
+.more a { text-decoration: none; }
+.more a:hover { text-decoration: underline; }
+.tool { margin: auto 0 0; }
+.tool a, .tool span {
+  display: inline-block; padding: 10px 16px; border-radius: 10px;
+  font-weight: 600; text-decoration: none;
+}
+.tool a { background: var(--gold); color: var(--on-gold); }
+.tool a:hover, .tool a:focus-visible { filter: brightness(1.1); }
+.tool span { background: var(--gold-soft); color: var(--gold); }
+.sources { margin: 12px 0 0; font-size: .875rem; color: var(--muted); }
+.sources a { color: var(--muted); }
+
+/* Numbered list with gold 01, 02... (hub practical list, pillar "at a glance") */
+.block { margin-top: 64px; }
+.block > h2 { font-size: 1.75rem; margin: 0 0 8px; }
+.block > p { margin: 0 0 24px; color: var(--muted); }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: item; }
+.steps li {
+  counter-increment: item; display: grid; grid-template-columns: 3rem 1fr;
+  padding: 20px 0; border-top: 1px solid var(--line);
+}
+.steps li::before {
+  content: counter(item, decimal-leading-zero);
+  font: 500 .875rem/1.9 var(--mono); color: var(--gold);
+}
+.steps h3 { margin: 0 0 4px; font-size: 1.125rem; }
+.steps h3 a { color: var(--ink); text-decoration: none; }
+.steps h3 a:hover { text-decoration: underline; }
+.steps li p { margin: 0; }
+
+/* Pillar pages */
+.back { display: inline-block; margin-bottom: 24px; font-size: .875rem; text-decoration: none; }
+.meta { margin: -24px 0 40px; font-size: .875rem; color: var(--muted); }
+.badge {
+  display: inline-block; vertical-align: middle; margin-left: 8px; padding: 2px 8px;
+  border-radius: 6px; font: 500 .75rem/1.5 var(--mono); white-space: nowrap;
+}
+.badge.strong { background: var(--gold); color: var(--on-gold); }
+.badge.moderate { background: var(--gold-soft); color: var(--gold); }
+.badge.early { border: 1px solid var(--line); color: var(--muted); }
+.scale { display: grid; gap: 8px; margin: 0; padding: 20px 24px; background: var(--card);
+  border: 1px solid var(--line); border-radius: 14px; }
+.scale p { margin: 0; }
+.scale .badge { margin: 0 8px 0 0; }
+.research { max-width: 70ch; }
+.research section { padding-top: 8px; }
+.research h2 { font-size: 1.5rem; margin: 40px 0 12px; }
+.research p { margin: 0 0 12px; }
+.research .do { color: var(--ink); }
+sup a { text-decoration: none; font-size: .75rem; }
+.refs { max-width: 70ch; padding-left: 1.5em; font-size: .875rem; color: var(--muted); }
+.refs li { margin-bottom: 8px; }
+.refs a { color: var(--muted); }
+.refs li:target { color: var(--ink); }
