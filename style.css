@@ -59,7 +59,7 @@ footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
 .card-summary { margin: 0 0 20px; }
 
 /* Hub: "Where to start" as numbered chips that wrap across the page */
-.start { margin: -12px 0 32px; }
+.start { margin-top: 40px; }
 .start-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 12px; }
 .start-head h2 { margin: 0; font-size: 1.125rem; }
 .start-head p { margin: 0; font-size: .875rem; color: var(--muted); }

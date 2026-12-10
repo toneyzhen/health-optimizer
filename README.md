@@ -1,6 +1,6 @@
 # Health Optimizer
 
-A hub page and six research pages on the core pillars of good health, following the six pillars of lifestyle medicine (American College of Lifestyle Medicine). Each pillar card states its main target in one sentence and links to its research page and any available tool. Above the cards, "Where to start" lists one-line things to do as numbered chips, in a suggested order, each linking to its research section.
+A hub page and six research pages on the core pillars of good health, following the six pillars of lifestyle medicine (American College of Lifestyle Medicine). Each pillar card states its main target in one sentence and links to its research page and any available tool. Below the cards, "Where to start" lists one-line things to do as numbered chips, in a suggested order, each linking to its research section.
 
 **Use it:** open `index.html` in a browser. No install, no server, no build.
 
