@@ -1,6 +1,6 @@
 # Health Optimizer
 
-A hub page and six research pages on the core pillars of good health, following the six pillars of lifestyle medicine (American College of Lifestyle Medicine). Each pillar card explains why it matters in one or two sentences and links to its research page and any available tool. Below the cards, a numbered practical list turns the pillars into things to do, in a suggested order balancing impact and practicality. Each list heading links directly to its supporting research section.
+A hub page and six research pages on the core pillars of good health, following the six pillars of lifestyle medicine (American College of Lifestyle Medicine). Each pillar card states its main target in one sentence and links to its research page and any available tool. Below the cards, a numbered practical list turns the pillars into things to do, in a suggested order balancing impact and practicality. Each list heading links directly to its supporting research section.
 
 **Use it:** open `index.html` in a browser. No install, no server, no build.
 
@@ -25,7 +25,7 @@ A hub page and six research pages on the core pillars of good health, following 
 
 Each pillar has its own research page (`sleep.html`, `exercise.html`, `nutrition.html`, `stress.html`, `social.html`, `substances.html`), linked from its card with "Read the research →". Copy `sleep.html` to start a new one. Each page has:
 
-- No evidence grades. Each section says in plain words what kind of research backs it (randomized trials, observational studies, small lab studies, expert panels), so readers can judge how settled it is.
+- Evidence tags under each section heading (`<p class="evidence">`): Guideline, Trials, Lab studies or Observational, one for each kind of source the section cites. A key above the first section (`<ul class="legend">`) explains the tags that page uses. The text still says in plain words how strong each study is.
 - An "At a glance" list, one research section per recommendation, and numbered references with DOI links.
 - Summary lists and research sections follow the same suggested practical order. This is an editorial starting point; individual priorities can differ.
 - Each research section leads with a "What to do" takeaway, followed by the evidence. Use `<strong class="target">` to highlight actionable targets in lists and takeaways; study statistics keep the normal body styling.
@@ -39,7 +39,7 @@ The pillar pages also load `anchors.js` to align initial research links after we
 
 ## Adding a pillar
 
-Copy one `<article class="pillar">` block in `index.html` and change its text. The grid shows 3 cards per row (2 on tablets, 1 on phones). Add any matching items to the practical list (`<section class="block" id="practical">`); its numbers update on their own. If the pillar gets a research page, add its link to the top bar (`<nav class="topnav">`) in every page. On phones the top bar scrolls sideways, and `anchors.js` keeps the current page's link in view.
+Copy one `<article class="pillar">` block in `index.html` and change its text. The grid shows 3 cards per row (2 on tablets, 1 on phones). Add any matching items to the practical list (`<section class="block" id="practical">`); its numbers update on their own. If the pillar gets a research page, add its link to the top bar (`<nav class="topnav">`) in every page. On phones the top bar shows the links in two rows of three and scrolls away with the page, so keep it to six links or adjust the grid in `style.css`.
 
 ## Design
 
