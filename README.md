@@ -1,6 +1,6 @@
 # Health Optimizer
 
-A hub page and six research pages on the core pillars of good health, following the six pillars of lifestyle medicine (American College of Lifestyle Medicine). Each pillar card states its main target in one sentence and links to its research page and any available tool. Below the cards, a numbered "Where to start" list turns the pillars into one-line things to do, in a suggested order. Each list heading links directly to its supporting research section.
+A hub page and six research pages on the core pillars of good health, following the six pillars of lifestyle medicine (American College of Lifestyle Medicine). Each pillar card states its main target in one sentence and links to its research page and any available tool. Above the cards, "Where to start" lists one-line things to do as numbered chips, in a suggested order, each linking to its research section.
 
 **Use it:** open `index.html` in a browser. No install, no server, no build.
 
@@ -39,7 +39,7 @@ The pillar pages also load `anchors.js` to align initial research links after we
 
 ## Adding a pillar
 
-Copy one `<article class="pillar">` block in `index.html` and change its text. The grid shows 3 cards per row (2 on tablets, 1 on phones). Add any matching items to the practical list (`<section class="block" id="practical">`); its numbers update on their own. If the pillar gets a research page, add its link to the top bar (`<nav class="topnav">`) in every page. On phones the top bar shows the links in two rows of three and scrolls away with the page, so keep it to six links or adjust the grid in `style.css`.
+Copy one `<article class="pillar">` block in `index.html` and change its text. The grid shows 3 cards per row (2 on tablets, 1 on phones). If the pillar gets a research page, add its link to the top bar (`<nav class="topnav">`) in every page. On phones the top bar shows the links in two rows of three and scrolls away with the page, so keep it to six links or adjust the grid in `style.css`.
 
 ## Design
 
