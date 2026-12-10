@@ -43,9 +43,7 @@ a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--
 a:hover { text-decoration-color: var(--ink); }
 a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .lede { font-size: 1.125rem; max-width: 60ch; margin: 0 0 40px; color: var(--muted); }
-.lede-wide { max-width: none; }
 .home-accent { color: var(--gold); }
-.project-note { margin: -24px 0 32px; font-size: .875rem; color: var(--muted); }
 .target { color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
 footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
 
@@ -61,14 +59,14 @@ footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
 .card-summary { margin: 0 0 20px; }
 .more { margin: -8px 0 20px; font-weight: 600; }
 .more a { text-decoration-line: underline; }
-/* Whole card clicks through to the pillar page; tool and source links stay clickable above it */
+/* Whole card clicks through to the pillar page; the tool link stays clickable above it */
 .more a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
-.tool a, .sources a { position: relative; z-index: 1; }
+.tool a { position: relative; z-index: 1; }
 .pillar:has(.more) { transition: border-color .15s; }
-/* Highlight the card only when the pointer is not on the tool or source links */
-.pillar:has(.more):hover:not(:has(.tool a:hover, .sources a:hover)) { border-color: var(--muted); }
+/* Highlight the card only when the pointer is not on the tool link */
+.pillar:has(.more):hover:not(:has(.tool a:hover)) { border-color: var(--muted); }
 .tool { margin: auto 0 0; }
-.tool a, .tool > span {
+.tool a {
   display: inline-block; padding: 10px 16px; border-radius: 10px;
   font-weight: 600; text-decoration: none;
 }
@@ -85,10 +83,8 @@ footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
   .tool a { transition: none; }
   .tool a:hover, .tool a:focus-visible { transform: none; }
 }
-.tool > span { background: var(--line); color: var(--muted); }
+.tool > span { font-size: .875rem; color: var(--muted); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.sources { margin: 12px 0 0; font-size: .875rem; color: var(--muted); }
-.sources a { color: var(--muted); }
 
 /* Numbered lists keep their markers quiet so targets draw attention. */
 .block { margin-top: 64px; }

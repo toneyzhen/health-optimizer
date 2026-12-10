@@ -1,6 +1,6 @@
 # Health Optimizer
 
-A hub page and six research pages on the core pillars of good health, following the six pillars of lifestyle medicine (American College of Lifestyle Medicine). Each pillar card states its main target in one sentence and links to its research page and any available tool. Below the cards, a numbered practical list turns the pillars into things to do, in a suggested order balancing impact and practicality. Each list heading links directly to its supporting research section.
+A hub page and six research pages on the core pillars of good health, following the six pillars of lifestyle medicine (American College of Lifestyle Medicine). Each pillar card states its main target in one sentence and links to its research page and any available tool. Below the cards, a numbered "Where to start" list turns the pillars into one-line things to do, in a suggested order. Each list heading links directly to its supporting research section.
 
 **Use it:** open `index.html` in a browser. No install, no server, no build.
 
@@ -47,4 +47,4 @@ Dark black-and-gold palette (near-black background, cream text, gold accent) wit
 
 Gold accents the homepage heading and pillar titles, and emphasizes actionable targets and their takeaway panels. Links use underlines, active navigation is underlined, and list numbers, takeaway labels, and unavailable tools use muted colors.
 
-This is a personal project sharing general health information, not medical advice. Each pillar card links its sources.
+This is a personal project sharing general health information, not medical advice. Each research page lists its sources.
