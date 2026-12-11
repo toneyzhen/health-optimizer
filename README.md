@@ -12,7 +12,7 @@ A hub page and six research pages on the core pillars of good health, following 
 | Exercise | 150 min moderate cardio + 2 days strength a week ([research page](exercise.html)) | [Strength Routine Generator](https://toneyzhen.github.io/strength-routine-generator/) |
 | Nutrition | Mostly whole, minimally processed foods ([research page](nutrition.html)) | [Whole Food First](https://toneyzhen.github.io/whole-food-first/) |
 | Stress | Exercise, sleep, mindfulness, slow breathing, time outdoors, when to get help ([research page](stress.html)) | Coming soon |
-| Social connection | Regular contact, friendships, helping others, loneliness ([research page](social.html)) | [People](https://people-crm-phi.vercel.app/) |
+| Social connection | Regular contact, friendships, helping others, loneliness ([research page](social.html)) | Coming soon |
 | Risky substances | Quit smoking, don't start vaping, drink less, cannabis, naloxone ([research page](substances.html)) | Coming soon |
 
 ## Adding a pillar tool
