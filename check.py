@@ -1,11 +1,11 @@
-"""Site checks. Run before pushing:  python check.py   (add --doi to also confirm every DOI exists)
+"""Site checks. Run before pushing:  python check.py   (add --doi to also confirm every DOI and outside link works)
 
 Checks every page for:
 - links inside the site that point to a missing file or section
 - duplicate ids
 - citation numbers: each one matches its reference, and they appear in order 1, 2, 3...
 """
-import json, pathlib, re, sys, urllib.parse, urllib.request
+import json, pathlib, re, sys, urllib.error, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).parent
 pages = {p.name: p.read_text(encoding="utf-8") for p in sorted(ROOT.glob("*.html"))}
@@ -40,13 +40,31 @@ if "--doi" in sys.argv:
     dois = sorted({d for html in pages.values() for d in re.findall(r'https://doi\.org/([^"]+)', html)})
     for doi in dois:
         url = "https://doi.org/api/handles/" + urllib.parse.quote(doi, safe="/()")
-        try:
-            ok = json.load(urllib.request.urlopen(url, timeout=20)).get("responseCode") == 1
-        except Exception:
-            ok = False
+        ok = False
+        for _ in range(2):  # doi.org times out now and then; one retry stops false alarms
+            try:
+                ok = json.load(urllib.request.urlopen(url, timeout=20)).get("responseCode") == 1
+                break
+            except Exception:
+                pass
         if not ok:
             problems.append(f"DOI does not resolve: {doi}")
     print(f"checked {len(dois)} DOIs")
+
+    # Tool buttons and web-page references: only 404/410 fail. Some sites block or stall scripts (CDC), so those are warnings.
+    links = sorted({u for html in pages.values() for u in re.findall(r'<a [^>]*href="(https://[^"]+)"', html)
+                    if not u.startswith("https://doi.org/")})
+    for url in links:
+        try:
+            urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).close()
+        except urllib.error.HTTPError as e:
+            if e.code in (404, 410):
+                problems.append(f"outside link is gone ({e.code}): {url}")
+            else:
+                print(f"could not confirm ({e.code}), check by hand: {url}")
+        except Exception as e:
+            print(f"could not confirm ({type(e).__name__}), check by hand: {url}")
+    print(f"checked {len(links)} outside links")
 
 print("\n".join(problems) or f"all checks passed ({len(pages)} pages)")
 sys.exit(1 if problems else 0)
