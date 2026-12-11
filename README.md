@@ -39,7 +39,7 @@ The pillar pages also load `anchors.js` to align initial research links after we
 
 ## Adding a pillar
 
-Copy one `<article class="pillar">` block in `index.html` and change its text. The grid shows all 6 cards in one row on screens 1400px and wider, 3 per row below that (2 on tablets, 1 on phones). If the pillar gets a research page, add its link to the top bar (`<nav class="topnav">`) in every page. On phones the top bar shows the links in two rows of three and scrolls away with the page, so keep it to six links or adjust the grid in `style.css`.
+Copy one `<article class="pillar">` block in `index.html` and change its text. The grid shows all 6 cards in one row on screens 1200px and wider, 3 per row below that (2 on tablets, 1 on phones). If the pillar gets a research page, add its link to the top bar (`<nav class="topnav">`) in every page. On phones the top bar shows the links in two rows of three and scrolls away with the page, so keep it to six links or adjust the grid in `style.css`.
 
 ## Design
 

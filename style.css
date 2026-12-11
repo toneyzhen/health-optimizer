@@ -58,7 +58,7 @@ footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
 .pillar h2 { margin: 0 0 12px; font-size: 1.5rem; color: var(--gold); }
 .card-summary { margin: 0 0 20px; }
 /* Hub on wide screens: the page widens so all six cards fit in one row */
-@media (min-width: 1400px) {
+@media (min-width: 1200px) {
   .home main, .home .topnav-inner { max-width: 1440px; }
   .pillars { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
   .pillar { padding: 18px 16px; }
