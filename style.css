@@ -43,6 +43,9 @@ a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--
 a:hover { text-decoration-color: var(--ink); }
 a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .lede { font-size: 1.125rem; max-width: 60ch; margin: 0 0 40px; color: var(--muted); }
+/* Hub: phones stack six cards above "Where to start", so give them a shortcut */
+.jump { display: none; margin: -28px 0 24px; font-weight: 600; }
+@media (max-width: 600px) { .jump { display: block; } }
 .home-accent { color: var(--gold); }
 .target { color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
 footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
@@ -100,7 +103,6 @@ footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
   .tool a { transition: none; }
   .tool a:hover, .tool a:focus-visible { transform: none; }
 }
-.tool > span { font-size: .875rem; color: var(--muted); }
 /* Phones: tighter cards so all six take less scrolling */
 @media (max-width: 600px) {
   .pillars { gap: 12px; }

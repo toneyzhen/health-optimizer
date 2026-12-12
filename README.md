@@ -18,7 +18,7 @@ A hub page and six research pages on the core pillars of good health, following 
 ## Adding a pillar tool
 
 1. Build the tool as its own project and repo (like Whole Food First).
-2. In `index.html`, replace that pillar's `<span>Tool coming soon</span>` with an `<a href="…">` link.
+2. In `index.html`, add `<p class="tool"><a href="…">…</a></p>` to that pillar's card, after "Read the research".
 3. Update the Tool column above.
 
 ## Pillar pages
