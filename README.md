@@ -33,7 +33,7 @@ Each pillar has its own research page (`sleep.html`, `exercise.html`, `nutrition
 
 Check every citation against the paper itself (title, authors, year, and the claim). All pages share `style.css`.
 
-Before pushing, run `python check.py` (add `--doi` to also confirm every DOI and outside link works). GitHub also runs it on every push (`.github/workflows/check.yml`) and marks the commit with a red X if it fails. It flags links to missing files or sections, duplicate ids, and citation numbers that are out of order or point to the wrong reference. It also warns when a page's "Last reviewed" date is more than 12 months old.
+Before pushing, run `python check.py` (add `--doi` to also confirm every DOI and outside link works). GitHub also runs it on every push (`.github/workflows/check.yml`) and marks the commit with a red X if it fails. It flags links to missing files or sections, duplicate ids, and citation numbers that are out of order or point to the wrong reference. It also warns when a page's "Last reviewed" date is more than 12 months old. Pages load `style.css`, `nav.js` and `anchors.js` with a `?v=` version so visitors never get new HTML with an old cached file; after editing any of those, run `python check.py --stamp` (the check fails until you do).
 
 The pillar pages also load `anchors.js` to align initial research links after web fonts settle, while preserving manual scrolling and history restoration.
 

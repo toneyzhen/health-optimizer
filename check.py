@@ -5,14 +5,32 @@ Checks every page for:
 - duplicate ids
 - citation numbers: each one matches its reference, and they appear in order 1, 2, 3...
 - "Last reviewed" dates: a warning (not a failure) once a page is more than 12 months old
+- asset versions: pages load style.css?v=<hash> so a deploy never pairs new HTML with a cached old stylesheet.
+  After editing style.css, nav.js or anchors.js, run  python check.py --stamp  to update them.
 """
-import datetime, json, pathlib, re, sys, urllib.error, urllib.parse, urllib.request
+import datetime, hashlib, json, pathlib, re, sys, urllib.error, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).parent
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
-pages = {p.name: p.read_text(encoding="utf-8") for p in sorted(ROOT.glob("*.html"))}
 problems = []
+
+ASSETS = ("style.css", "nav.js", "anchors.js")
+# Hash with LF line endings so Windows and Linux checkouts agree.
+versions = {a: hashlib.sha256((ROOT / a).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:10] for a in ASSETS}
+for page in sorted(ROOT.glob("*.html")):
+    raw = page.read_bytes().decode("utf-8")  # bytes keep each file's line endings when stamping
+    stamped = re.sub(r'((?:href|src)="(style\.css|nav\.js|anchors\.js))(?:\?v=\w+)?"',
+                     lambda m: f'{m[1]}?v={versions[m[2]]}"', raw)
+    if stamped == raw:
+        continue
+    if "--stamp" in sys.argv:
+        page.write_bytes(stamped.encode("utf-8"))
+        print(f"stamped {page.name}")
+    else:
+        problems.append(f"{page.name}: asset versions are out of date; run  python check.py --stamp")
+
+pages = {p.name: p.read_text(encoding="utf-8") for p in sorted(ROOT.glob("*.html"))}
 
 for name, html in pages.items():
     ids = re.findall(r'\sid="([^"]+)"', html)
@@ -23,7 +41,7 @@ for name, html in pages.items():
         if re.match(r"[a-z]+:", href):  # outside link (https:, mailto:)
             continue
         file, _, anchor = href.partition("#")
-        file = file or name
+        file = file.split("?")[0] or name
         if not (ROOT / file).exists():
             problems.append(f"{name}: link to missing file '{href}'")
         elif anchor and file in pages and f'id="{anchor}"' not in pages[file]:

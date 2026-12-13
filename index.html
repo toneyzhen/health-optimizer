@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="style.css">
-<script src="nav.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2b26d79167">
+<script src="nav.js?v=b79e664719" defer></script>
 </head>
 <body class="home">
 <nav class="topnav" aria-label="Site">
@@ -111,7 +111,7 @@
 </main>
 <script>
 // One breath = 4 s in + 6 s out. Elapsed time only advances while running, so Pause resumes mid-breath.
-const IN = 4000, OUT = 6000, CYCLE = IN + OUT;
+const IN = 4000, OUT = 6000, CYCLE = IN + OUT, GOAL = 300;  // GOAL: the Stress page suggests 5 minutes
 const circle = document.getElementById("circle"), cue = document.getElementById("cue"),
       count = document.getElementById("count"), toggle = document.getElementById("toggle"),
       time = document.getElementById("time");
@@ -125,7 +125,8 @@ function draw() {
   if (cue.textContent !== phase) cue.textContent = phase;
   count.textContent = Math.ceil(((inhale ? IN : CYCLE) - t) / 1000);
   const s = Math.floor(elapsed / 1000);  // time breathed so far; stays visible while paused
-  time.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  const clock = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  time.textContent = s < GOAL ? `${clock} of 5:00` : `${clock} · done ✓`;
 }
 
 function frame(now) {
