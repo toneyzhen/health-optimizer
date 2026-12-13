@@ -22,18 +22,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="style.css">
+<script src="nav.js" defer></script>
 <script src="anchors.js" defer></script>
 </head>
 <body>
 <nav class="topnav" aria-label="Site">
   <div class="topnav-inner">
     <a href="index.html" class="brand">Health Optimizer</a>
-    <a href="sleep.html">Sleep</a>
-    <a href="exercise.html">Exercise</a>
-    <a href="nutrition.html">Nutrition</a>
-    <a href="stress.html" aria-current="page">Stress</a>
-    <a href="social.html">Social</a>
-    <a href="substances.html">Substances</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <div class="nav-links" id="nav-links">
+      <a href="sleep.html">Sleep</a>
+      <a href="exercise.html">Exercise</a>
+      <a href="nutrition.html">Nutrition</a>
+      <a href="stress.html" aria-current="page">Stress</a>
+      <a href="social.html">Social</a>
+      <a href="substances.html">Substances</a>
+    </div>
   </div>
 </nav>
 <main>
@@ -57,10 +61,15 @@
   </section>
 
   <div class="research">
-    <ul class="legend" aria-label="What the evidence tags mean">
+    <ul class="legend" aria-label="Evidence tags and words used on this page">
       <li><span>Guideline</span> advice or a review from an expert or government health body.</li>
       <li><span>Trials</span> randomized trials, where researchers decide who gets what. The strongest test of cause and effect.</li>
       <li><span>Observational</span> studies that track what people already do. They show links, not proof of cause.</li>
+      <li class="terms-head">Words used on this page</li>
+      <li><b>Meta-analysis</b> a study that pools the results of many earlier studies to get one clearer answer.</li>
+      <li><b>Umbrella review</b> a review that pulls together many earlier reviews.</li>
+      <li><b>Effect size</b> how big a difference a treatment made, on a standard scale: small, medium or large.</li>
+      <li><b>Risk of bias</b> signs that a study's design could have skewed its results.</li>
     </ul>
     <section id="move">
       <h2>Exercise</h2>
@@ -80,7 +89,7 @@
     <section id="mindfulness">
       <h2>Mindfulness</h2>
       <p class="evidence">Evidence: <span>Trials</span></p>
-      <p class="do"><span class="takeaway-label">What to do</span> Try a structured program, such as an <strong class="target">8-week mindfulness-based stress reduction (MBSR)</strong> course, or a guided app you'll use regularly.</p>
+      <p class="do"><span class="takeaway-label">What to do</span> Try a guided program, such as an <strong class="target">8-week mindfulness course</strong> (MBSR, a weekly class that teaches meditation), or a meditation app you'll use regularly.</p>
       <p>A meta-analysis of 47 randomized trials (about 3,500 adults) compared meditation programs with active control groups. Mindfulness programs produced small improvements in anxiety, depression and pain (moderate-strength evidence), with weaker evidence for stress itself. They were not better than other active treatments.<sup><a href="#r4">4</a></sup></p>
       <p>In a 2023 randomized trial, 276 adults with an anxiety disorder took either an 8-week MBSR course or the antidepressant escitalopram. Anxiety fell by a similar amount in both groups, and MBSR met the trial's test for being no worse than the medication.<sup><a href="#r5">5</a></sup></p>
     </section>

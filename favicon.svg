@@ -1,11 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Three gold columns under one beam: the three pillars -->
+  <!-- Six gold columns under one beam: the six pillars -->
   <rect width="64" height="64" rx="14" fill="#080808"/>
   <g fill="#c9a84c">
-    <rect x="12" y="13" width="40" height="5" rx="1.5"/>
-    <rect x="16" y="21" width="7" height="22"/>
-    <rect x="28.5" y="21" width="7" height="22"/>
-    <rect x="41" y="21" width="7" height="22"/>
-    <rect x="12" y="46" width="40" height="5" rx="1.5"/>
+    <rect x="7" y="13" width="50" height="5" rx="1.5"/>
+    <rect x="9" y="21" width="5" height="22"/>
+    <rect x="17.2" y="21" width="5" height="22"/>
+    <rect x="25.4" y="21" width="5" height="22"/>
+    <rect x="33.6" y="21" width="5" height="22"/>
+    <rect x="41.8" y="21" width="5" height="22"/>
+    <rect x="50" y="21" width="5" height="22"/>
+    <rect x="7" y="46" width="50" height="5" rx="1.5"/>
   </g>
 </svg>

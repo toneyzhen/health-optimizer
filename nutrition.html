@@ -22,18 +22,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="style.css">
+<script src="nav.js" defer></script>
 <script src="anchors.js" defer></script>
 </head>
 <body>
 <nav class="topnav" aria-label="Site">
   <div class="topnav-inner">
     <a href="index.html" class="brand">Health Optimizer</a>
-    <a href="sleep.html">Sleep</a>
-    <a href="exercise.html">Exercise</a>
-    <a href="nutrition.html" aria-current="page">Nutrition</a>
-    <a href="stress.html">Stress</a>
-    <a href="social.html">Social</a>
-    <a href="substances.html">Substances</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <div class="nav-links" id="nav-links">
+      <a href="sleep.html">Sleep</a>
+      <a href="exercise.html">Exercise</a>
+      <a href="nutrition.html" aria-current="page">Nutrition</a>
+      <a href="stress.html">Stress</a>
+      <a href="social.html">Social</a>
+      <a href="substances.html">Substances</a>
+    </div>
   </div>
 </nav>
 <main>
@@ -60,15 +64,21 @@
   </section>
 
   <div class="research">
-    <ul class="legend" aria-label="What the evidence tags mean">
+    <ul class="legend" aria-label="Evidence tags and words used on this page">
       <li><span>Guideline</span> advice or a review from an expert or government health body.</li>
       <li><span>Trials</span> randomized trials, where researchers decide who gets what. The strongest test of cause and effect.</li>
       <li><span>Observational</span> studies that track what people already do. They show links, not proof of cause.</li>
+      <li class="terms-head">Words used on this page</li>
+      <li><b>Meta-analysis</b> a study that pools the results of many earlier studies to get one clearer answer.</li>
+      <li><b>Prospective study</b> a study that follows people forward in time.</li>
+      <li><b>Cochrane review</b> a systematic review from Cochrane, an independent network known for strict methods.</li>
+      <li><b>mm&nbsp;Hg</b> millimeters of mercury, the unit for blood pressure.</li>
+      <li><b>Systolic</b> the top number of a blood pressure reading.</li>
     </ul>
     <section id="pattern">
       <h2>Whole foods first</h2>
       <p class="evidence">Evidence: <span>Guideline</span> <span>Trials</span></p>
-      <p class="do"><span class="takeaway-label">What to do</span> Build most meals around <strong class="target">whole, minimally processed foods</strong>, including vegetables, fruit, whole grains, beans and protein foods.</p>
+      <p class="do"><span class="takeaway-label">What to do</span> Build most meals from <strong class="target">whole foods</strong>, close to how they grow or are raised: vegetables, fruit, whole grains, beans, and protein foods such as fish, eggs and chicken.</p>
       <p>The 2025–2030 Dietary Guidelines for Americans sum up their advice as "eat real food": build meals from whole, nutrient-dense foods, including protein, dairy, vegetables, fruits, healthy fats and whole grains.<sup><a href="#r1">1</a></sup> The American Heart Association's 2021 guidance also centers on the overall eating pattern rather than single nutrients: plenty of fruits and vegetables, whole grains, healthy protein sources, liquid plant oils, and minimally processed foods.<sup><a href="#r2">2</a></sup></p>
       <p>The best trial evidence for a whole-food pattern comes from PREDIMED. About 7,400 adults in Spain at high risk of heart disease were assigned to a Mediterranean diet with extra olive oil or nuts, or to a reduced-fat control diet. Over about 5 years, the Mediterranean groups had roughly 30% fewer heart attacks, strokes and cardiovascular deaths.<sup><a href="#r3">3</a></sup></p>
     </section>
@@ -101,7 +111,7 @@
     <section id="protein">
       <h2>Protein</h2>
       <p class="evidence">Evidence: <span>Guideline</span> <span>Trials</span></p>
-      <p class="do"><span class="takeaway-label">What to do</span> If you lift, aim for <strong class="target">1.2–1.6&nbsp;g/kg</strong> a day. For a 70&nbsp;kg person, that's 84–112&nbsp;g a day. Beans, lentils, fish, eggs, dairy, poultry and soy all count.</p>
+      <p class="do"><span class="takeaway-label">What to do</span> If you lift, aim for <strong class="target">1.2–1.6&nbsp;g of protein per kilogram</strong> of body weight a day. For a 70&nbsp;kg (154&nbsp;lb) person, that's 84–112&nbsp;g a day. Beans, lentils, fish, eggs, dairy, poultry and soy all count.</p>
       <p>The 2025–2030 Dietary Guidelines raise the protein goal to 1.2–1.6&nbsp;g per kilogram of body weight a day, from a mix of animal and plant sources at every meal.<sup><a href="#r1">1</a></sup> The long-standing Recommended Dietary Allowance (RDA) is 0.8&nbsp;g/kg. That level was set to prevent deficiency, and US adults already average about 1&nbsp;g/kg.<sup><a href="#r9">9</a></sup></p>
       <p>The clearest benefit of more protein is for people who strength train. A meta-analysis of 49 trials found that extra protein added to gains in strength and muscle, with no further muscle gain above about 1.6&nbsp;g/kg a day.<sup><a href="#r10">10</a></sup> The guidelines' own scientific report says the advantages of eating well above the RDA are clearest for people who are physically active or losing weight.<sup><a href="#r9">9</a></sup></p>
     </section>
@@ -109,7 +119,7 @@
     <section id="fats">
       <h2>Fats</h2>
       <p class="evidence">Evidence: <span>Guideline</span> <span>Trials</span></p>
-      <p class="do"><span class="takeaway-label">What to do</span> Cook mainly with <strong class="target">olive oil</strong>, and keep saturated fat <strong class="target">under 10% of daily calories</strong>, including butter, cheese and fatty meat.</p>
+      <p class="do"><span class="takeaway-label">What to do</span> Cook mainly with <strong class="target">olive oil</strong>, and keep saturated fat, found in butter, cheese and fatty meat, <strong class="target">under 10% of daily calories</strong>. On 2,000 calories a day, that's about 22&nbsp;g.</p>
       <p>The Dietary Guidelines and the American Heart Association agree that saturated fat should stay under 10% of daily calories, and both favor olive oil or other liquid plant oils for cooking.<sup><a href="#r1">1</a>,<a href="#r2">2</a></sup> In PREDIMED, the group given extra-virgin olive oil had about 31% fewer cardiovascular events than the control group.<sup><a href="#r3">3</a></sup> A Cochrane review of long-term randomized trials found that cutting saturated fat lowered the risk of combined cardiovascular events by 17%.<sup><a href="#r11">11</a></sup></p>
       <p>The two guidelines differ in places. The 2025–2030 Dietary Guidelines list butter and beef tallow as other cooking options and recommend full-fat dairy. The American Heart Association recommends liquid plant oils over tropical oils and low-fat or fat-free dairy.<sup><a href="#r1">1</a>,<a href="#r2">2</a></sup></p>
     </section>
@@ -141,7 +151,7 @@
     <section id="supplements">
       <h2>Supplements</h2>
       <p class="evidence">Evidence: <span>Guideline</span></p>
-      <p class="do"><span class="takeaway-label">What to do</span> Meet your nutrient needs <strong class="target">from food first</strong>. Take a supplement when a clinician finds a gap or a life stage calls for one.</p>
+      <p class="do"><span class="takeaway-label">What to do</span> Get your vitamins and minerals <strong class="target">from food first</strong>. Take a supplement when a clinician finds you're low in something, or when a stage of life such as pregnancy calls for one.</p>
       <p>The US Preventive Services Task Force found too little evidence to say whether multivitamins, or most single vitamins and minerals, prevent heart disease or cancer. It recommends against beta-carotene and vitamin E supplements for that purpose.<sup><a href="#r16">16</a></sup> The Dietary Guidelines reserve supplements for specific needs, such as vitamin D for breastfed infants, and advise pregnant women to ask a clinician about a daily prenatal vitamin.<sup><a href="#r1">1</a></sup></p>
     </section>
 

@@ -4,10 +4,13 @@ Checks every page for:
 - links inside the site that point to a missing file or section
 - duplicate ids
 - citation numbers: each one matches its reference, and they appear in order 1, 2, 3...
+- "Last reviewed" dates: a warning (not a failure) once a page is more than 12 months old
 """
-import json, pathlib, re, sys, urllib.error, urllib.parse, urllib.request
+import datetime, json, pathlib, re, sys, urllib.error, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).parent
+MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+          "August", "September", "October", "November", "December"]
 pages = {p.name: p.read_text(encoding="utf-8") for p in sorted(ROOT.glob("*.html"))}
 problems = []
 
@@ -25,6 +28,15 @@ for name, html in pages.items():
             problems.append(f"{name}: link to missing file '{href}'")
         elif anchor and file in pages and f'id="{anchor}"' not in pages[file]:
             problems.append(f"{name}: link to missing section '{href}'")
+
+    reviewed = re.search(r"Last reviewed (\w+) (\d{4})", html)
+    if reviewed and reviewed.group(1) in MONTHS:
+        today = datetime.date.today()
+        age = (today.year - int(reviewed.group(2))) * 12 + today.month - MONTHS.index(reviewed.group(1)) - 1
+        if age > 12:
+            print(f"warning: {name} was last reviewed {age} months ago; recheck its sources and update the date")
+    elif reviewed:
+        problems.append(f"{name}: can't read the 'Last reviewed' month '{reviewed.group(1)}'")
 
     if 'id="references"' in html:
         body = html[:html.index('id="references"')]

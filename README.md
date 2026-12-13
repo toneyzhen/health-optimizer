@@ -25,7 +25,7 @@ A hub page and six research pages on the core pillars of good health, following 
 
 Each pillar has its own research page (`sleep.html`, `exercise.html`, `nutrition.html`, `stress.html`, `social.html`, `substances.html`), linked from its card with "Read the research →". Copy `sleep.html` to start a new one. Each page has:
 
-- Evidence tags under each section heading (`<p class="evidence">`): Guideline, Trials, Lab studies or Observational, one for each kind of source the section cites. A key above the first section (`<ul class="legend">`) explains the tags that page uses. The text still says in plain words how strong each study is.
+- Evidence tags under each section heading (`<p class="evidence">`): Guideline, Trials, Lab studies or Observational, one for each kind of source the section cites. A key above the first section (`<ul class="legend">`) explains the tags that page uses. Below the tags, "Words used on this page" defines study terms the page uses (meta-analysis, odds and so on); a rare term gets a short grey definition (`<span class="def">`) where it first appears. The text still says in plain words how strong each study is.
 - An "At a glance" list, one research section per recommendation, and numbered references with DOI links.
 - Summary lists and research sections follow the same suggested practical order. This is an editorial starting point; individual priorities can differ.
 - Each research section leads with a "What to do" takeaway, followed by the evidence. Use `<strong class="target">` to highlight actionable targets in lists and takeaways; study statistics keep the normal body styling.
@@ -33,13 +33,13 @@ Each pillar has its own research page (`sleep.html`, `exercise.html`, `nutrition
 
 Check every citation against the paper itself (title, authors, year, and the claim). All pages share `style.css`.
 
-Before pushing, run `python check.py` (add `--doi` to also confirm every DOI and outside link works). GitHub also runs it on every push (`.github/workflows/check.yml`) and marks the commit with a red X if it fails. It flags links to missing files or sections, duplicate ids, and citation numbers that are out of order or point to the wrong reference.
+Before pushing, run `python check.py` (add `--doi` to also confirm every DOI and outside link works). GitHub also runs it on every push (`.github/workflows/check.yml`) and marks the commit with a red X if it fails. It flags links to missing files or sections, duplicate ids, and citation numbers that are out of order or point to the wrong reference. It also warns when a page's "Last reviewed" date is more than 12 months old.
 
 The pillar pages also load `anchors.js` to align initial research links after web fonts settle, while preserving manual scrolling and history restoration.
 
 ## Adding a pillar
 
-Copy one `<article class="pillar">` block in `index.html` and change its text. The grid shows all 6 cards in one row on screens 1200px and wider, 3 per row below that (2 on tablets, 1 on phones). If the pillar gets a research page, add its link to the top bar (`<nav class="topnav">`) in every page. On phones the top bar shows the links in two rows of three and scrolls away with the page, so keep it to six links or adjust the grid in `style.css`.
+Copy one `<article class="pillar">` block in `index.html` and change its text. The grid shows all 6 cards in one row on screens 1200px and wider, 3 per row below that (2 on tablets, 1 on phones). If the pillar gets a research page, add its link to the top bar (`<nav class="topnav">`) in every page. On phones the top bar stays pinned and shows a **Menu** button that opens the links (`nav.js`; without JavaScript the links wrap under the brand). `404.html` is the page GitHub Pages shows for a missing address; its nav is copied from `index.html`, so update it too.
 
 ## Design
 

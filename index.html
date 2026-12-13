@@ -22,17 +22,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="style.css">
+<script src="nav.js" defer></script>
 </head>
 <body class="home">
 <nav class="topnav" aria-label="Site">
   <div class="topnav-inner">
     <a href="index.html" class="brand" aria-current="page">Health Optimizer</a>
-    <a href="sleep.html">Sleep</a>
-    <a href="exercise.html">Exercise</a>
-    <a href="nutrition.html">Nutrition</a>
-    <a href="stress.html">Stress</a>
-    <a href="social.html">Social</a>
-    <a href="substances.html">Substances</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <div class="nav-links" id="nav-links">
+      <a href="sleep.html">Sleep</a>
+      <a href="exercise.html">Exercise</a>
+      <a href="nutrition.html">Nutrition</a>
+      <a href="stress.html">Stress</a>
+      <a href="social.html">Social</a>
+      <a href="substances.html">Substances</a>
+    </div>
   </div>
 </nav>
 <main>
@@ -89,17 +93,17 @@
   <section class="start" id="practical" aria-labelledby="start-title">
     <div class="start-head"><h2 id="start-title">Where to start</h2><p>Roughly most important first. Skip any you already do.</p></div>
     <ol class="chips">
-      <li><a href="substances.html#smoking">If you smoke, quit</a></li>
-      <li><a href="exercise.html#weekly">150 min of cardio a week</a></li>
-      <li><a href="sleep.html#regularity">One wake time, 7+ hours</a></li>
-      <li><a href="nutrition.html#produce">3 veg + 2 fruit a day</a></li>
-      <li><a href="exercise.html#strength">Lift 2 days a week</a></li>
-      <li><a href="substances.html#alcohol">No more than 7 drinks a week</a></li>
-      <li><a href="social.html#regular">Make contact a habit</a></li>
-      <li><a href="sleep.html#caffeine">No caffeine 9 h before bed</a></li>
-      <li><a href="exercise.html#sitting">Sit less</a></li>
-      <li><a href="nutrition.html#processed">Keep highly processed food rare</a></li>
-      <li><a href="stress.html#help">Get help if stress won't let up</a></li>
+      <li><a href="substances.html#quitting">Smoke? Get free quit coaching</a></li>
+      <li><a href="exercise.html#start">Start with short walks</a></li>
+      <li><a href="sleep.html#regularity">Pick one wake time, every day</a></li>
+      <li><a href="nutrition.html#produce">Add a vegetable or fruit to every meal</a></li>
+      <li><a href="exercise.html#start">Try 1 light strength session a week</a></li>
+      <li><a href="substances.html#alcohol">Cap drinks at 7 a week</a></li>
+      <li><a href="social.html#regular">Put a weekly call on the calendar</a></li>
+      <li><a href="sleep.html#caffeine">Last coffee 9 h before bed</a></li>
+      <li><a href="exercise.html#sitting">Get up and move often</a></li>
+      <li><a href="nutrition.html#processed">Make chips and candy occasional</a></li>
+      <li><a href="stress.html#help">Tell a clinician if stress won't let up</a></li>
     </ol>
   </section>
 
