@@ -11,7 +11,7 @@ A hub page and six research pages on the core pillars of good health, following 
 | Sleep | 7+ hours, consistent wake time, light/dark, caffeine and alcohol timing ([research page](sleep.html)) | [Sleep Schedule Planner](https://toneyzhen.github.io/sleep-schedule-planner/) |
 | Exercise | 150 min moderate cardio + 2 days strength a week ([research page](exercise.html)) | [Strength Routine Generator](https://toneyzhen.github.io/strength-routine-generator/) |
 | Nutrition | Mostly whole, minimally processed foods ([research page](nutrition.html)) | [Whole Food First](https://toneyzhen.github.io/whole-food-first/) |
-| Stress | Exercise, sleep, mindfulness, slow breathing, time outdoors, when to get help ([research page](stress.html)) | Coming soon |
+| Stress | Exercise, sleep, mindfulness, slow breathing, time outdoors, when to get help ([research page](stress.html)) | Breathing timer, built into the home page card (4 s in, 6 s out) |
 | Social connection | Regular contact, friendships, helping others, loneliness ([research page](social.html)) | Coming soon |
 | Risky substances | Quit smoking, don't start vaping, drink less, cannabis, naloxone ([research page](substances.html)) | Coming soon |
 

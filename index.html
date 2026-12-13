@@ -66,6 +66,11 @@
       <h2>Stress</h2>
       <p class="card-summary">When stress spikes, try <strong class="target">slow breathing</strong>. Exercise and steady sleep help too.</p>
       <p class="more"><a href="stress.html">Read the research&nbsp;→</a></p>
+      <div class="tool breath">
+        <div class="breath-row"><span class="breath-box" aria-hidden="true"><span class="breath-circle" id="circle"></span></span>
+        <span class="breath-cue"><span id="cue" aria-live="polite">4 s in, 6 s out</span> <span id="count" class="breath-count"></span></span></div>
+        <button type="button" id="toggle">Start</button>
+      </div>
     </article>
 
     <article class="pillar" id="social">
@@ -100,5 +105,41 @@
 
   <footer>A personal project sharing general health information, not medical advice.</footer>
 </main>
+<script>
+// One breath = 4 s in + 6 s out. Elapsed time only advances while running, so Pause resumes mid-breath.
+const IN = 4000, OUT = 6000, CYCLE = IN + OUT;
+const circle = document.getElementById("circle"), cue = document.getElementById("cue"),
+      count = document.getElementById("count"), toggle = document.getElementById("toggle");
+let elapsed = 0, last = 0, running = false;
+
+function draw() {
+  const t = elapsed % CYCLE, inhale = t < IN;
+  const p = inhale ? t / IN : 1 - (t - IN) / OUT;  // 0 = empty, 1 = full
+  circle.style.transform = `scale(${0.4 + 0.6 * (1 - Math.cos(Math.PI * p)) / 2})`;
+  const phase = inhale ? "Breathe in" : "Breathe out";
+  if (cue.textContent !== phase) cue.textContent = phase;
+  count.textContent = Math.ceil(((inhale ? IN : CYCLE) - t) / 1000);
+}
+
+function frame(now) {
+  if (!running) return;
+  elapsed += Math.min(now - last, 250);  // a hidden tab pauses frames; don't jump ahead on return
+  last = now;
+  draw();
+  requestAnimationFrame(frame);
+}
+
+toggle.addEventListener("click", () => {
+  running = !running;
+  toggle.textContent = running ? "Pause" : "Start";
+  if (running) {
+    last = performance.now();
+    requestAnimationFrame(frame);
+  } else {
+    cue.textContent = "Paused";
+    count.textContent = "";
+  }
+});
+</script>
 </body>
 </html>
