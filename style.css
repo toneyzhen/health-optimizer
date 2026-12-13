@@ -161,3 +161,4 @@ sup a { text-decoration: none; font-size: .75rem; }
 .breath-circle { width: 100%; height: 100%; border-radius: 50%; background: var(--gold-soft); border: 2px solid var(--gold); transform: scale(.4); }
 .breath-cue { font-size: .875rem; font-weight: 600; color: var(--ink); }
 .breath-count { font: 500 .875rem var(--mono); color: var(--gold); margin-left: 4px; }
+.breath-time { display: block; font: 500 .75rem var(--mono); color: var(--muted); }
