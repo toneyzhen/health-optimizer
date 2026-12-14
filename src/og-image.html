@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Source for og-image.png (the picture shown when the site is shared). To rebuild, from the repo root:
+     chrome --headless=new --hide-scrollbars --allow-file-access-from-files --window-size=1200,630 --screenshot=og-image.png src/og-image.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Share image</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  body { margin: 0; width: 1200px; height: 630px; overflow: hidden; position: relative; background: #080808;
+    font-family: Inter, sans-serif; color: #f5f0e8; }
+  .brand { position: absolute; left: 80px; top: 76px; display: flex; align-items: center; gap: 22px; font: 600 28px Inter; }
+  .brand img { width: 52px; height: 52px; }
+  h1 { position: absolute; left: 80px; top: 238px; margin: 0; font: 700 76px/1.1 Inter; letter-spacing: -.01em; }
+  h1 span { color: #c9a84c; }
+  p { position: absolute; left: 80px; top: 432px; margin: 0; font-size: 30px; color: #8a8a8a; }
+  ul { position: absolute; left: 80px; top: 512px; margin: 0; padding: 0; list-style: none; display: flex; gap: 12px; }
+  li { display: flex; align-items: center; gap: 10px; padding: 9px 18px 9px 14px; border: 1px solid #232323; border-radius: 8px;
+    background: #101010; font: 500 21px "JetBrains Mono", monospace; color: #d9d3c9; }
+  svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; display: flex; }
+  .bar i { flex: 1; }
+</style>
+</head>
+<body>
+  <div class="brand"><img src="../favicon.svg" alt="">Health Optimizer</div>
+  <h1>The health basics,<br>made <span>practical.</span></h1>
+  <p>Clear targets, with the research behind each recommendation.</p>
+  <!-- Colors match the .pillar-* lines in style.css -->
+  <ul>
+    <li><svg style="color:#8fa4f5"><use href="../icons.svg#sleep"/></svg>Sleep</li>
+    <li><svg style="color:#ef9350"><use href="../icons.svg#exercise"/></svg>Exercise</li>
+    <li><svg style="color:#7fc47e"><use href="../icons.svg#nutrition"/></svg>Nutrition</li>
+    <li><svg style="color:#5ec8c1"><use href="../icons.svg#stress"/></svg>Stress</li>
+    <li><svg style="color:#e98fb0"><use href="../icons.svg#social"/></svg>Social</li>
+    <li><svg style="color:#c9a84c"><use href="../icons.svg#substances"/></svg>Substances</li>
+  </ul>
+  <div class="bar"><i style="background:#8fa4f5"></i><i style="background:#ef9350"></i><i style="background:#7fc47e"></i><i style="background:#5ec8c1"></i><i style="background:#e98fb0"></i><i style="background:#c9a84c"></i></div>
+</body>
+</html>

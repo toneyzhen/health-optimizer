@@ -82,6 +82,10 @@ footer { margin-top: 48px; font-size: .875rem; color: var(--muted); }
   .pillar { padding: 18px 16px; }
   .pillar h2 { font-size: 1.125rem; }
   .pillar h2 .icon { display: block; width: 22px; height: 22px; margin: 0 0 8px; }  /* inline, it pushes long titles onto two lines */
+  /* tighter spacing pays for the icons, so the cards and chips fit a 1280×800 screen */
+  .home main { padding-top: 32px; }
+  .home .lede { margin-bottom: 28px; }
+  .start { margin-top: 28px; }
 }
 
 /* Hub: "Where to start" as numbered chips that wrap across the page */
