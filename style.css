@@ -1,4 +1,8 @@
 /* Shared styles for every page. Dark black-and-gold palette, after aleksgornik.com */
+/* Fonts are served from this site (fonts/, SIL Open Font License) so nothing blocks the first paint on another server.
+   Pages preload both files; keep those <link rel="preload"> paths in step with these. */
+@font-face { font-family: Inter; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
 :root {
   color-scheme: dark;
   --paper:#080808; --card:#101010; --ink:#f5f0e8; --body:#d9d3c9; --muted:#8a8a8a;

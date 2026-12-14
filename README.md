@@ -43,7 +43,7 @@ Copy one `<article class="pillar pillar-…">` block in `index.html` and change 
 
 ## Design
 
-Dark black-and-gold palette (near-black background, cream text, gold accent). Each pillar swaps the accent for its own color (`.pillar-sleep` and so on in `style.css`) and has a line icon from `icons.svg`. Fonts are Inter and JetBrains Mono from Google Fonts. Modeled on aleksgornik.com. Dark only; no light mode. The share image (`og-image.png`) is a screenshot of `src/og-image.html`; the command to rebuild it is at the top of that file.
+Dark black-and-gold palette (near-black background, cream text, gold accent). Each pillar swaps the accent for its own color (`.pillar-sleep` and so on in `style.css`) and has a line icon from `icons.svg`. Fonts are Inter and JetBrains Mono (Latin subset, from Google Fonts), served from `fonts/` with their SIL Open Font License files so no other server slows the first paint. Modeled on aleksgornik.com. Dark only; no light mode. The share image (`og-image.png`) is a screenshot of `src/og-image.html`; the command to rebuild it is at the top of that file.
 
 Gold accents the homepage heading and the Risky substances pillar. Each pillar's color marks its card title, targets, chip numbers, and its research page's takeaway panels and current nav link. Links use underlines; list numbers and takeaway labels use muted colors.
 
