@@ -12,8 +12,8 @@ A hub page and six research pages on the core pillars of good health, following 
 | Exercise | 150 min moderate cardio + 2 days strength a week ([research page](exercise.html)) | [Strength Routine Generator](https://toneyzhen.github.io/strength-routine-generator/) |
 | Nutrition | Mostly whole, minimally processed foods ([research page](nutrition.html)) | [Whole Food First](https://toneyzhen.github.io/whole-food-first/) |
 | Stress | Exercise, sleep, mindfulness, slow breathing, time outdoors, when to get help ([research page](stress.html)) | Breathing timer, built into the home page card (4 s in, 6 s out) |
-| Social connection | Regular contact, friendships, helping others, loneliness ([research page](social.html)) | Coming soon |
-| Risky substances | Quit smoking, don't start vaping, drink less, cannabis, naloxone ([research page](substances.html)) | Coming soon |
+| Social connection | Regular contact, friendships, helping others, loneliness ([research page](social.html)) | — |
+| Risky substances | Quit smoking, don't start vaping, drink less, cannabis, naloxone ([research page](substances.html)) | — |
 
 ## Adding a pillar tool
 
@@ -33,18 +33,18 @@ Each pillar has its own research page (`sleep.html`, `exercise.html`, `nutrition
 
 Check every citation against the paper itself (title, authors, year, and the claim). All pages share `style.css`.
 
-Before pushing, run `python check.py` (add `--doi` to also confirm every DOI and outside link works). GitHub also runs it on every push (`.github/workflows/check.yml`) and marks the commit with a red X if it fails. It flags links to missing files or sections, duplicate ids, and citation numbers that are out of order or point to the wrong reference. It also warns when a page's "Last reviewed" date is more than 12 months old. Pages load `style.css`, `nav.js` and `anchors.js` with a `?v=` version so visitors never get new HTML with an old cached file; after editing any of those, run `python check.py --stamp` (the check fails until you do).
+Before pushing, run `python check.py` (add `--doi` to also confirm every DOI and outside link works). GitHub also runs it on every push (`.github/workflows/check.yml`) and marks the commit with a red X if it fails. It flags links to missing files or sections, duplicate ids, and citation numbers that are out of order or point to the wrong reference. It also warns when a page's "Last reviewed" date is more than 12 months old. Pages load `style.css`, `nav.js` and `anchors.js` with a `?v=` version so visitors never get new HTML with an old cached file; after editing any of those, run `python check.py --stamp` (the check fails until you do). GitHub also runs `node timer.test.js`, which tests the breathing timer.
 
 The pillar pages also load `anchors.js` to align initial research links after web fonts settle, while preserving manual scrolling and history restoration.
 
 ## Adding a pillar
 
-Copy one `<article class="pillar">` block in `index.html` and change its text. The grid shows all 6 cards in one row on screens 1200px and wider, 3 per row below that (2 on tablets, 1 on phones). If the pillar gets a research page, add its link to the top bar (`<nav class="topnav">`) in every page. On phones the top bar stays pinned and shows a **Menu** button that opens the links (`nav.js`; without JavaScript the links wrap under the brand). `404.html` is the page GitHub Pages shows for a missing address; its nav is copied from `index.html`, so update it too.
+Copy one `<article class="pillar pillar-…">` block in `index.html` and change its text. Give the pillar a color line (`.pillar-<name>` in `style.css`) and an icon (`<symbol id="<name>">` in `icons.svg`), and put the `pillar-<name>` class on its card, its chips and its research page's `<body>`. The grid shows all 6 cards in one row on screens 1200px and wider, 3 per row below that (2 on tablets, 1 on phones). If the pillar gets a research page, add its link to the top bar (`<nav class="topnav">`) in every page. On phones the top bar stays pinned and shows a **Menu** button that opens the links (`nav.js`; without JavaScript the links wrap under the brand). `404.html` is the page GitHub Pages shows for a missing address; its nav is copied from `index.html`, so update it too.
 
 ## Design
 
-Dark black-and-gold palette (near-black background, cream text, gold accent) with Inter and JetBrains Mono from Google Fonts, modeled on aleksgornik.com. Dark only; no light mode.
+Dark black-and-gold palette (near-black background, cream text, gold accent). Each pillar swaps the accent for its own color (`.pillar-sleep` and so on in `style.css`) and has a line icon from `icons.svg`. Fonts are Inter and JetBrains Mono from Google Fonts. Modeled on aleksgornik.com. Dark only; no light mode.
 
-Gold accents the homepage heading and pillar titles, and emphasizes actionable targets and their takeaway panels. Links use underlines, active navigation is underlined, and list numbers, takeaway labels, and unavailable tools use muted colors.
+Gold accents the homepage heading and the Risky substances pillar. Each pillar's color marks its card title, targets, chip numbers, and its research page's takeaway panels and current nav link. Links use underlines; list numbers and takeaway labels use muted colors.
 
 This is a personal project sharing general health information, not medical advice. Each research page lists its sources.
